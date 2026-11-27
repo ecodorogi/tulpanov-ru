@@ -19,6 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <nav className={s.adminNav}>
         <Link href={ADMIN_PATH}>Админка</Link>
         <Link href={`${ADMIN_PATH}/forum`}>Опросы форумов</Link>
+        <Link href={`${ADMIN_PATH}/feedback`}>Обратная связь</Link>
         <a href="/" target="_blank" rel="noreferrer">Сайт ↗</a>
         <form action={logout}>
           <button className={s.small}>Выйти</button>
