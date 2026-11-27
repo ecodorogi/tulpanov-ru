@@ -627,3 +627,31 @@
   max-width: 560px;
   margin-bottom: 40px;
 }
+
+[data-admin] .page {
+  --muted: #586577;
+  --line: #d7e6f2;
+  padding-block: clamp(30px, 6vw, 64px);
+}
+[data-admin] .title { font-weight: 750; letter-spacing: -.035em; }
+[data-admin] .adminNav a { color: var(--ink); font-weight: 600; }
+[data-admin] .adminNav a:hover { color: var(--blue); }
+[data-admin] .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+[data-admin] .tile { border-radius: 16px; color: var(--ink); }
+[data-admin] .tileTitle { font-weight: 700; }
+[data-admin] .tileText { color: var(--muted); }
+[data-admin] .field { font-size: 14px; font-weight: 600; letter-spacing: normal; text-transform: none; }
+[data-admin] .field input,
+[data-admin] .field select { border-color: #8c9eb2; border-radius: 8px; }
+[data-admin] .submit { font-size: 14px; letter-spacing: normal; text-transform: none; border-radius: 8px; }
+[data-admin] .small,
+[data-admin] .linkBox { border-radius: 8px; }
+[data-admin] .table td,
+[data-admin] .linkBox code { overflow-wrap: anywhere; }
+[data-admin] .table th { letter-spacing: normal; }
+
+@media (max-width: 600px) {
+  [data-admin] .adminNav { gap: 8px 16px; }
+  [data-admin] .adminNav form { margin-left: 0; }
+  [data-admin] .table { font-size: 12px; }
+}

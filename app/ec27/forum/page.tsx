@@ -20,7 +20,6 @@ export default async function ForumPollsPage() {
 
   return (
     <main className={s.page}>
-      <p className={s.eyebrow}>Только для модератора</p>
       <h1 className={s.title}>Опросы форумов</h1>
 
       <form action={create} className={s.form}>

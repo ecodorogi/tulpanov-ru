@@ -26,7 +26,6 @@ export default async function AdminHome() {
 
   return (
     <main className={s.page}>
-      <p className={s.eyebrow}>tulpanov.ru</p>
       <h1 className={s.title}>Админка</h1>
       <div className={s.tiles}>
         {sections.map((x) => (

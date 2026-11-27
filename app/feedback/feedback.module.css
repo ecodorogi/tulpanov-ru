@@ -21,3 +21,7 @@
 .results article p { white-space: pre-wrap; }
 .resultsMessage { margin: 16px 0; }
 .resultsMessage textarea { display: block; width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #788a9e; border-radius: 8px; background: white; color: #14223a; }
+[data-admin] .page { max-width: 760px; padding-inline: 24px; }
+[data-admin] .page h1 { font-weight: 750; letter-spacing: -.035em; }
+[data-admin] .results details { border-color: var(--line); }
+[data-admin] .results article { border-color: var(--line); }
