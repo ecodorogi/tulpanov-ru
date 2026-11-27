@@ -9,7 +9,7 @@ export default function FeedbackForm({ id, token }: { id: string; token: string 
   const [useful, setUseful] = useState("");
   const [improve, setImprove] = useState("");
   const [state, action, pending] = useActionState(sendFeedback.bind(null, id, token), { done: false });
-  if (state.done) return <p role="status">Спасибо! Ваш ответ сохранён.</p>;
+  if (state.done) return <p role="status" className={s.confirmation}>Спасибо! Ваш ответ сохранён.</p>;
 
   return (
     <form action={action} className={s.form}>

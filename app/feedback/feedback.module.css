@@ -25,3 +25,56 @@
 [data-admin] .page h1 { font-weight: 750; letter-spacing: -.035em; }
 [data-admin] .results details { border-color: var(--line); }
 [data-admin] .results article { border-color: var(--line); }
+
+/* Публичная анкета использует палитру и шрифт /dev-new. */
+.shell { min-height: 100dvh; }
+.survey { padding: clamp(24px, 5vw, 56px) 20px 56px; }
+.surveyHeader { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.logo { display: block; width: 132px; height: auto; margin-bottom: 20px; }
+.survey h1 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+.survey h1 span {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: .1em;
+  text-underline-offset: .13em;
+}
+.survey .retreatMeta { margin: 16px 0 0; color: var(--soft-ink); overflow-wrap: anywhere; }
+.survey .retreatMeta strong { color: var(--ink); }
+.survey .intro { margin-top: 20px; color: var(--soft-ink); }
+.survey .form {
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pale);
+}
+.survey .form textarea { margin-top: 8px; resize: vertical; }
+.survey .form button { background: var(--blue); min-height: 44px; font-weight: 650; }
+.survey .form textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.survey .form [role="alert"] { color: #9b3024; }
+.survey .scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+.survey .scale span { font-variant-numeric: tabular-nums; }
+.survey .scale label:hover span { border-color: var(--blue); }
+.survey .ends { color: var(--soft-ink); }
+.survey .confirmation {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--wash);
+  font-weight: 650;
+}
+
+@media (max-width: 420px) {
+  .survey { padding-inline: 16px; }
+  .survey .scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .survey .scale span { min-width: 0; }
+  .survey .form button { width: 100%; }
+}
+
+@media (max-width: 369px) {
+  .survey .scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
