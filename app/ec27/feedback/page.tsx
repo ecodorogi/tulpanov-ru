@@ -31,13 +31,13 @@ export default async function FeedbackAdmin({ searchParams }: { searchParams: Pr
           const message = `Спасибо за наш ретрит! Прошу вас заполнить конфиденциальную анкету обратной связи. Это около двух минут: одна оценка и два комментария по желанию. Ваши ответы помогут мне сделать будущие ретриты лучше. ❤️\n${link}`;
           return (
             <details key={id} id={id} open={id === created}>
-              <summary>{group} · {formatRetreatDate(date)} · {n} ответ(ов){nps !== null && ` · NPS ${nps}`}</summary>
+              <summary>{group} · {formatRetreatDate(date)} · {`Ответы: ${n}`}{nps !== null && ` · NPS ${nps}`}</summary>
               <p><a href={link} target="_blank" rel="noreferrer">Открыть анкету ↗</a></p>
-              <CopyLink url={link} />
+              <CopyLink url={link} label="Копировать ссылку" />
               <div className={s.resultsMessage}>
                 <p>Сообщение для группы</p>
                 <textarea aria-label="Сообщение для группы" value={message} readOnly rows={4} />
-                <CopyLink url={message} />
+                <CopyLink url={message} label="Копировать сообщение" />
               </div>
               {answers.map((answer, index) => (
                 <article key={index}>

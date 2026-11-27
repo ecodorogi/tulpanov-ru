@@ -3,7 +3,7 @@
 import { useState } from "react";
 import s from "../../f/forum.module.css";
 
-export default function CopyLink({ url }: { url: string }) {
+export default function CopyLink({ url, label = "Копировать" }: { url: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -15,7 +15,7 @@ export default function CopyLink({ url }: { url: string }) {
         setTimeout(() => setCopied(false), 2000);
       }}
     >
-      {copied ? "Скопировано" : "Копировать"}
+      {copied ? "Скопировано" : label}
     </button>
   );
 }
