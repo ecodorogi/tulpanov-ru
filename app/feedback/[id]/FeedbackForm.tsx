@@ -25,10 +25,10 @@ export default function FeedbackForm({ id, token }: { id: string; token: string 
         </div>
         <p className={s.ends}><span>0 - точно не порекомендую</span><span>10 - точно порекомендую</span></p>
       </fieldset>
-      <label>Что было для вас самым полезным?
-        <textarea name="useful" rows={3} maxLength={2000} value={useful} onChange={(e) => setUseful(e.target.value)} />
+      <label>Ваши отзывы по программе и содержательной части ретрита. Что вам понравилось? <span aria-hidden="true">*</span>
+        <textarea name="useful" required rows={3} maxLength={2000} value={useful} onChange={(e) => setUseful(e.target.value)} />
       </label>
-      <label>Что мне стоит изменить в следующих ретритах?
+      <label>Ваши отзывы по программе содержательной части ретрита. Что можно было бы улучшить?
         <textarea name="improve" rows={3} maxLength={2000} value={improve} onChange={(e) => setImprove(e.target.value)} />
       </label>
       {state.error && <p role="alert">{state.error}</p>}

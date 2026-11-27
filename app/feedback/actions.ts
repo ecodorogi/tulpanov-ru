@@ -17,10 +17,13 @@ export async function sendFeedback(id: string, token: string, _state: State, for
     return { done: false, error: "Выберите оценку от 0 до 10." };
   }
 
+  const useful = String(form.get("useful") ?? "").trim().slice(0, 2000);
+  if (!useful) return { done: false, error: "Расскажите, что вам понравилось в ретрите." };
+
   try {
     await saveFeedback(id, token, {
       score: Number(score),
-      useful: String(form.get("useful") ?? "").trim().slice(0, 2000),
+      useful,
       improve: String(form.get("improve") ?? "").trim().slice(0, 2000),
     });
     jar.set(cookie, "1", { httpOnly: true, secure: true, sameSite: "lax", path: `/feedback/${id}`, maxAge: 60 * 60 * 24 * 365 });

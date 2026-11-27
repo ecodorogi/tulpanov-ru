@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </header>
       {answered ? <p className={s.confirmation}>Спасибо! Ваш ответ уже сохранён.</p> : (
         <>
-          <p className={s.intro}>Анкета займёт около двух минут. Укажите оценку, а комментарии оставьте по желанию. Имя и контакты не нужны. Ответы доступны в админке Александра.</p>
+          <p className={s.intro}>Анкета займёт около двух минут. Укажите оценку и расскажите, что вам понравилось. Имя и контакты не нужны.</p>
           <FeedbackForm id={id} token={randomUUID()} />
         </>
       )}
