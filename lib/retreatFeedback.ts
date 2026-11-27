@@ -45,10 +45,19 @@ export async function listRetreats() {
   return retreats.filter((r): r is Retreat => r !== null).sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function readFeedback(id: string): Promise<Feedback[]> {
+export async function readFeedback(id: string): Promise<(Feedback & { answerId: string })[]> {
   if (!validId(id)) return [];
   const names = (await files(folder(id))).filter((name) => /^[a-f0-9]{64}\.json$/.test(name));
-  return Promise.all(names.map(async (name) => JSON.parse(await fs.readFile(path.join(folder(id), name), "utf8"))));
+  const answers = await Promise.all(names.map(async (name) => {
+    try {
+      const answer: Feedback = JSON.parse(await fs.readFile(path.join(folder(id), name), "utf8"));
+      return { ...answer, answerId: name.slice(0, -5) };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw error;
+    }
+  }));
+  return answers.filter(answer => answer !== null);
 }
 
 export async function saveFeedback(id: string, token: string, answer: Feedback) {
@@ -60,6 +69,22 @@ export async function saveFeedback(id: string, token: string, answer: Feedback) 
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
   } finally {
-    await fs.unlink(temp);
+    await fs.rm(temp, { force: true });
   }
+}
+
+export async function deleteRetreat(id: string) {
+  if (!validId(id)) return;
+  const removed = path.join(root, `.deleted-${id}`);
+  try {
+    await fs.rename(folder(id), removed);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  await fs.rm(removed, { recursive: true, force: true });
+}
+
+export async function deleteFeedback(id: string, answerId: string) {
+  if (!validId(id) || !/^[a-f0-9]{64}$/.test(answerId)) return;
+  await fs.rm(path.join(folder(id), `${answerId}.json`), { force: true });
 }

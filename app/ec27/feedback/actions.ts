@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/adminAuth";
-import { createRetreat } from "@/lib/retreatFeedback";
+import { createRetreat, deleteRetreat, deleteFeedback } from "@/lib/retreatFeedback";
 
 export async function createFeedbackLink(form: FormData) {
   await requireAdmin();
@@ -16,4 +16,17 @@ export async function createFeedbackLink(form: FormData) {
 
   const retreat = await createRetreat(group, date);
   redirect(`/ec27/feedback?created=${retreat.id}#${retreat.id}`);
+}
+
+export async function removeRetreat(id: string) {
+  await requireAdmin();
+  await deleteRetreat(id);
+  redirect("/ec27/feedback");
+}
+
+export async function removeFeedback(id: string, answerId: string) {
+  await requireAdmin();
+  await deleteFeedback(id, answerId);
+  const open = /^[A-Za-z0-9_-]{24}$/.test(id) ? `?created=${id}#${id}` : "";
+  redirect(`/ec27/feedback${open}`);
 }

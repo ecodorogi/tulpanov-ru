@@ -1,7 +1,8 @@
 import { isAdmin } from "@/lib/adminAuth";
 import { formatRetreatDate, listRetreats, readFeedback } from "@/lib/retreatFeedback";
 import CopyLink from "../forum/CopyLink";
-import { createFeedbackLink } from "./actions";
+import DeleteForm from "./DeleteForm";
+import { createFeedbackLink, removeFeedback, removeRetreat } from "./actions";
 import s from "../../feedback/feedback.module.css";
 
 export default async function FeedbackAdmin({ searchParams }: { searchParams: Promise<{ created?: string; error?: string }> }) {
@@ -39,13 +40,15 @@ export default async function FeedbackAdmin({ searchParams }: { searchParams: Pr
                 <textarea aria-label="Сообщение для группы" value={message} readOnly rows={4} />
                 <CopyLink url={message} label="Копировать сообщение" />
               </div>
-              {answers.map((answer, index) => (
-                <article key={index}>
+              {answers.map((answer) => (
+                <article key={answer.answerId}>
                   <strong>{answer.score} из 10</strong>
                   {answer.useful && <p><strong>Что было полезным</strong><br />{answer.useful}</p>}
                   {answer.improve && <p><strong>Что стоит изменить</strong><br />{answer.improve}</p>}
+                  <DeleteForm action={removeFeedback.bind(null, id, answer.answerId)} label="Удалить ответ" prompt="Удалить этот ответ?" />
                 </article>
               ))}
+              <DeleteForm action={removeRetreat.bind(null, id)} label="Удалить анкету" prompt="Удалить анкету и все её ответы? Ссылка перестанет работать." />
             </details>
           );
         })}

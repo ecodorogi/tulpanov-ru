@@ -78,3 +78,13 @@
 @media (max-width: 369px) {
   .survey .scale { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.deleteForm { margin-top: 12px; }
+.deleteForm button {
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: #a22b26;
+  background: white;
+}
+.deleteForm button:disabled { opacity: .65; }
